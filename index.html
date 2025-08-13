@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuvem IPTV Store — Planos TVExpress, RedPlay, UniTV e IPTV</title>
+  <meta name="description" content="Venda de planos IPTV — TVExpress, RedPlay, UniTV e IPTV por R$35/mês. Suporte 24h, liberação imediata via WhatsApp." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #1c1c1c;
+      --card: #242424;
+      --gold: #d4af37;
+      --gold-dark: #a68022;
+      --text-light: #eee;
+      --text-muted: #bbb;
+      --btn-bg: #d4af37;
+      --btn-hover: #a68022;
+      --radius: 12px;
+      --maxw: 1100px;
+      --gap: 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg);
+      color: var(--text-light);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 20px 50px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .wrap {
+      width: 100%;
+      max-width: var(--maxw);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      user-select: none;
+      letter-spacing: 0.1em;
+      font-family: 'Poppins', sans-serif;
+      text-transform: uppercase;
+      box-shadow: 0 0 12px var(--gold);
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    p.lead {
+      margin: 4px 0 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      transition: background 0.3s, color 0.3s;
+      font-size: 14px;
+    }
+    nav a:hover {
+      background: var(--gold);
+      color: var(--bg);
+      box-shadow: 0 0 6px var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--gap);
+    }
+    /* Plans */
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 25px 30px;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+      border: 1px solid var(--gold);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.5);
+    }
+    .plan-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .plan-head h3 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      text-shadow: 0 0 6px var(--gold);
+    }
+    .price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      : 0.05em;
+      user-select: none;
+    }
+    .features {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      padding-left: 18px;
+    }
+    .features li {
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 18px;
+    }
+    .features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      background: var(--btn-bg);
+      color: var(--bg);
+      padding: 14px 30px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.6);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      display: inline-block;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--btn-hover);
+      box-shadow: 0 10px 30px rgba(166, 134, 22, 0.9);
+    }
+    /* Sidebar */
+    aside .card {
+      position: sticky;
+      top: 20px;
+      background: var(--panel);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
+      padding: 22px 24px;
+    }
+    aside h4 {
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 12px;
+      letter-spacing: 0.1em;
+    }
+    .channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      user-select: none;
+      text-shadow: 0 0 3px rgba(212, 175, 55, 0.6);
+    }
+    /* Price table inside UniTV */
+    .price-table {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .price-item {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      user-select: none;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+      text-align: center;
+      min-width: 120px;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      user-select: none;
+    }
+    /* WhatsApp floating */
+    .whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--btn-bg);
+      color: var(--bg);
+      padding: 16px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 40px rgba(212, 175, 55, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      user-select: none;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      z-index: 999;
+    }
+    .whatsapp:hover {
+      background: var(--btn-hover);
+      box-shadow: 0 14px 48px rgba(166, 134, 22, 0.9);
+    }
+    .whatsapp svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--bg);
+      filter: drop-shadow(0 0 2px var(--bg));
+    }
+    /* Form styling */
+    form label {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      user-select: none;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: var(--panel);
+      color: var(--text-light);
+      font-size: 14px;
+      outline-offset: 2px;
+      transition: border-color 0.3s ease;
+    }
+    form input:focus, form select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+    form button {
+      cursor: pointer;
+      margin-top: 12px;
+      font-weight: 700;
+      border: none;
+    }
+    form .ghost {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      transition: background 0.3s ease;
+      user-select: none;
+    }
+    form .ghost:hover {
+      background: var(--gold);
+      color: var(--bg);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      aside .card {
+        position: static;
+        margin-top: 30px;
+      }
+      nav {
+        margin-top: 12px;
+        text-align: center;
+      }
+      nav a {
+        margin-left: 8px;
+        margin-right: 8px;
+      }
+      header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+      .brand {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-label="Nuvem IPTV Store">
+    <header>
+      <div class="brand" aria-label="Marca e logo">
+        <div class="logo" aria-hidden="true">IPTV</div>
+        <div>
+          <h1>Nuvem IPTV Store — Planos por R$35</h1>
+          <p class="lead">Entrega imediata • Suporte 24h • Garantia de 7 dias</p>
+        </div>
+      </div>
+      <nav aria-label="Menu principal">
+        <a href="#plans">Planos</a>
+        <a href="#channels">Canais</a>
+        <a href="#contact">Contato</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section id="plans" aria-labelledby="plans-title" class="plans">
+        <h2 id="plans-title" class="sr-only">Planos disponíveis</h2>
+
+        <article class="card" role="region" aria-label="Plano TVExpress">
+          <div class="plan-head">
+            <div>
+              <h3>TVExpress</h3>
+              <div style="color: var(--text-muted); font-size: 13px;">Estável • Fácil de configurar • Canais HD e 4K</div>
+            </div>
+            <div class="price">R$ 35/mês</div>
+          </div>
+          <ul class="features">
+            <li>Mais de 3.000 canais ao vivo (nacionais e internacionais)</li>
+            <li>Seção Vídeo on Demand com filmes e séries</li>
+            <li>Multi-dispositivo: TV Box, Smart TV, celular e PC</li>
+            <li>Instalação remota e suporte 24h</li>
+          </ul>
+          <div class="cta">
+            <a href="#" class="btn" onclick="buy('TVExpress')" aria-label="Comprar plano TVExpress pelo WhatsApp">Comprar pelo WhatsApp</a>
+            <a href="#contact" class="btn ghost" onclick="scrollToContact()" aria-label="Contratar TVExpress via formulário">Contratar via formulário</a>
+          </div>
+        </article>
+
+        <article class="card" role="region" aria-label="Plano RedPlay">
+          <div class="plan-head">
+            <div>
+              <h3>RedPlay</h3>
+              <div style="color: var(--text-muted); font-size: 13px;">Alta disponibilidade • Ideal para esportes</div>
+            </div>
+            <div class="price">R$ 35/mês</div>
+          </div>
+          <ul class="features">
+            <li>Streams com foco em esportes e eventos ao vivo</li>
+            <li>Qualidade HD/UHD quando disponível</li>
+            <li>Suporte de configuração remota e troca de dispositivo</li>
+          </ul>
+          <div class="cta">
+            <a href="#" class="btn" onclick="buy('RedPlay')" aria-label="Comprar plano RedPlay pelo WhatsApp">Comprar pelo WhatsApp</a>
+            <a href="#contact" class="btn ghost" onclick="scrollToContact()" aria-label="Contratar RedPlay via formulário">Contratar via formulário</a>
+          </div>
+        </article>
+
+        <article class="card" role="region" aria-label="Plano IPTV Genérico">
+          <div class="plan-head">
+            <div>
+              <h3>IPTV</h3>
+              <div style="color: var(--text-muted); font-size: 13px;">Plano flexível • Bom custo-benefício</div>
+            </div>
+            <div class="price">R$ 35/mês</div>
+          </div>
+          <ul class="features">
+            <li>Lista completa de canais (filmes, séries, esportes, notícias)</li>
+            <li>Compatível com a maioria dos players e dispositivos</li>
+            <li>Atualizações automáticas de canais</li>
+          </ul>
+          <div class="cta">
+            <a href="#" class="btn" onclick="buy('IPTV')" aria-label="Comprar plano IPTV pelo WhatsApp">Comprar pelo WhatsApp</a>
+            <a href="#contact" class="btn ghost" onclick="scrollToContact()" aria-label="Contratar IPTV via formulário">Contratar via formulário</a>
+          </div>
+        </article>
+
+        <article class="card" role="region" aria-label="Plano UniTV">
+          <div class="plan-head">
+            <div>
+              <h3>UniTV</h3>
+              <div style="color: var(--text-muted); font-size: 13px;">Conteúdo premium • Liberação imediata</div>
+            </div>
+            <div class="price">A partir de R$ 35</div>
+          </div>
+          <div style="color: var(--text-muted); margin-top: 10px; line-height: 1.35;">
+            <strong>COM SUA RECARGA VOCÊ TERÁ:</strong>
+            <ul class="features" style="margin-top: 8px;">
+              <li>30 dias de acesso UniTV com + de 350 canais HD e UHD (1 dispositivo por vez)</li>
+              <li>100% Premiere e Combate</li>
+              <li>Documentários, Kids e sessão dedicada</li>
+              <li>Canais HOT com controle de senha</li>
+              <li>Playback de canais e milhares de filmes e séries on demand</li>
+              <li>Conteúdo legendado, dublado e 4K</li>
+              <li>Principais conteúdos tipo Netflix / Amazon / Disney+ / HBO / Globoplay</li>
+              <li>Liberação imediata após confirmação de pagamento via WhatsApp</li>
+            </ul>
+            <div class="price-table">
+              <div class="price-item">Mensal — R$ 35,00</div>
+              <div class="price-item">Trimestral — R$ 95,00</div>
+              <div class="price-item">Semestral — R$ 190,00</div>
+              <div class="price-item">Anual — R$ 320,00</div>
+            </div>
+            <p style="margin-top:12px; color: var(--text-muted);">
+              Para uso em TV Box ou smartphone. UniTV — canais + filmes + séries + esportes + futebol
+            </p>
+          </div>
+          <div class="cta" style="margin-top:12px;">
+            <a href="#" class="btn" onclick="buy('UniTV - Mensal')" aria-label="Assinar UniTV Mensal pelo WhatsApp">Assinar UniTV (Mensal)</a>
+            <a href="#" class="btn" onclick="buy('UniTV - Trimestral')" aria-label="Assinar UniTV Trimestral pelo WhatsApp">Assinar UniTV (Trimestral)</a>
+            <a href="#" class="btn" onclick="buy('UniTV - Semestral')" aria-label="Assinar UniTV Semestral pelo WhatsApp">Assinar UniTV (Semestral)</a>
+            <a href="#" class="btn" onclick="buy('UniTV - Anual')" aria-label="Assinar UniTV Anual pelo WhatsApp">Assinar UniTV (Anual)</a>
+          </div>
+        </article>
+      </section>
+
+      <aside aria-label="Informações adicionais e canais populares">
+        <div class="card">
+          <h4 id="channels">Canais populares e recursos</h4>
+          <div class="channels" aria-describedby="channels-desc">
+            <span class="chip" tabindex="0">Canais HD</span>
+            <span class="chip" tabindex="0">4K UHD</span>
+            <span class="chip" tabindex="0">Filmes e Séries On Demand</span>
+            <span class="chip" tabindex="0">Esportes AO VIVO</span>
+            <span class="chip" tabindex="0">Documentários</span>
+            <span class="chip" tabindex="0">Kids & Família</span>
+            <span class="chip" tabindex="0">Canais Premium</span>
+            <span class="chip" tabindex="0">Suporte 24h</span>
+            <span class="chip" tabindex="0">Pagamento Seguro</span>
+          </div>
+          <p id="channels-desc" style="color: var(--text-muted); font-size: 14px;">
+            Oferecemos planos de IPTV com qualidade, estabilidade e suporte imediato. Liberação instantânea após pagamento confirmado.
+          </p>
+        </div>
+
+        <div class="card" id="contact" aria-label="Formulário de contato para contratação">
+          <h4>Contrate pelo formulário</h4>
+          <form onsubmit="submitForm(event)" novalidate>
+            <label for="name">Nome Completo</label>
+            <input type="text" id="name" name="name" required placeholder="Seu nome completo" autocomplete="name" />
+
+            <label for="phone">WhatsApp</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(xx) 9xxxx-xxxx" pattern="^\(?\d{2}\)?[\s-]?\d{4,5}-?\d{4}$" />
+
+            <label for="plan">Plano desejado</label>
+            <select id="plan" name="plan" required>
+              <option value="" disabled selected>Escolha um plano</option>
+              <option value="TVExpress">TVExpress - R$ 35/mês</option>
+              <option value="RedPlay">RedPlay - R$ 35/mês</option>
+              <option value="IPTV">IPTV - R$ 35/mês</option>
+              <option value="UniTV - Mensal">UniTV - Mensal - R$ 35</option>
+              <option value="UniTV - Trimestral">UniTV - Trimestral - R$ 95</option>
+              <option value="UniTV - Semestral">UniTV - Semestral - R$ 190</option>
+              <option value="UniTV - Anual">UniTV - Anual - R$ 320</option>
+            </select>
+
+            <button type="submit" class="btn">Enviar pelo WhatsApp</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      &copy; 2025 Nuvem IPTV Store • Atendimento via WhatsApp: +55 11975401353
+    </footer>
+  </div>
+
+  <a href="https://wa.me/5511975401353?text=Ol%C3%A1%20%F0%9F%91%8B%2C%20quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20canais%2C%20filmes%20e%20s%C3%A9ries" target="_blank" rel="noopener" aria-label="Entrar em contato via WhatsApp" class="whatsapp">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.52 3.48A11.924 11.924 0 0012 0C5.372 0 0 5.372 0 12c0 2.11.55 4.17 1.6 6.01L0 24l6.1-1.6A11.923 11.923 0 0012 24c6.627 0 12-5.372 12-12 0-3.2-1.25-6.2-3.48-8.52zm-8.99 17.51c-2.07 0-4.02-.57-5.68-1.55l-.41-.24-3.63.95.97-3.53-.27-.44A9.91 9.91 0 012 12c0-5.5 4.49-10 10-10 2.67 0 5.17 1.04 7.06 2.94a9.913 9.913 0 012.94 7.06c0 5.5-4.49 10-10 10zm5.46-7.06c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.34.22-.64.07-.3-.15-1.28-.47-2.43-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.14-.14.3-.37.45-.56.15-.2.2-.34.3-.56.1-.2.05-.38-.02-.53-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.58c-.2 0-.53.07-.8.38-.27.3-1.03 1-1.03 2.43 0 1.42 1.05 2.8 1.2 3 .15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.68.62.7.23 1.34.2 1.85.12.56-.1 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    WhatsApp
+  </a>
+
+  <script>
+    function buy(plan) {
+      const phone = '5511975401353;
+      const message = encodeURIComponent(`Olá! Quero adquirir o plano *${plan}* da IPTV Store. Por favor, me envie mais informações.`);
+      const url = `https://wa.me/${phone}?text=${message}`;
+      window.open(url, '_blank');
+    }
+    function scrollToContact() {
+      document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
+    }
+    function submitForm(e) {
+      e.preventDefault();
+      const name = e.target.name.value.trim();
+      const phone = e.target.phone.value.trim();
+      const plan = e.target.plan.value;
+      if(!name || !phone || !plan){
+        alert('Por favor, preencha todos os campos corretamente.');
+        return;
+      }
+      const phoneDigits = phone.replace(/\D/g, '');
+      if(phoneDigits.length < 10) {
+        alert('Por favor, informe um número de WhatsApp válido.');
+        return;
+      }
+      const message = encodeURIComponent(
+        `Olá! Meu nome é *${name}*.\n` +
+        `Gostaria de adquirir o plano *${plan}*.\n` +
+        `Por favor, entre em contato comigo via WhatsApp.`
+      );
+      const url = `https://wa.me/55${phoneDigits}?text=${message}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
